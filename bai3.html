@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Quản lý sản phẩm</title>
+
+<style>
+body{
+    font-family: Arial;
+}
+
+#product-list{
+    list-style: none;
+    padding: 0;
+}
+
+.product-item{
+    border: 1px solid #ccc;
+    padding: 10px;
+    margin: 10px 0;
+    width: 250px;
+    background-color: #f9f9f9;
+}
+
+button{
+    margin-top:5px;
+}
+</style>
+
+</head>
+<body>
+
+<h2>Danh sách sản phẩm</h2>
+
+<form id="product-form">
+<input type="text" id="name" placeholder="Tên sản phẩm" required>
+<input type="number" id="price" placeholder="Giá sản phẩm" required>
+<button type="submit">Thêm sản phẩm</button>
+</form>
+
+<ul id="product-list"></ul>
+
+<script>
+
+let products = [
+{name:"Laptop",price:15000000},
+{name:"Điện thoại",price:8000000},
+{name:"Tai nghe",price:500000}
+];
+
+let productList = document.getElementById("product-list");
+
+function createProductItem(product){
+
+let li = document.createElement("li");
+li.className = "product-item";
+
+let name = document.createElement("h3");
+name.textContent = product.name;
+
+let price = document.createElement("p");
+price.textContent = "Giá: " + product.price + " VNĐ";
+
+let deleteBtn = document.createElement("button");
+deleteBtn.className = "delete-btn";
+deleteBtn.textContent = "Xóa";
+
+deleteBtn.addEventListener("click",function(){
+
+let check = confirm("Bạn có chắc muốn xóa sản phẩm này?");
+
+if(check){
+li.remove();
+}
+
+});
+
+li.appendChild(name);
+li.appendChild(price);
+li.appendChild(deleteBtn);
+
+productList.appendChild(li);
+
+}
+
+products.forEach(function(product){
+createProductItem(product);
+});
+
+let form = document.getElementById("product-form");
+
+form.addEventListener("submit",function(e){
+
+e.preventDefault();
+
+let nameInput = document.getElementById("name").value;
+let priceInput = document.getElementById("price").value;
+
+let newProduct = {
+name:nameInput,
+price:priceInput
+};
+
+createProductItem(newProduct);
+
+document.getElementById("name").value = "";
+document.getElementById("price").value = "";
+
+});
+
+</script>
+
+</body>
+</html>

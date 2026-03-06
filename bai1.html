@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Danh sách sản phẩm</title>
+
+<style>
+body{
+    font-family: Arial;
+}
+
+#product-list{
+    list-style: none;
+    padding: 0;
+}
+
+.product{
+    border: 1px solid #ccc;
+    padding: 10px;
+    margin: 10px 0;
+    width: 220px;
+    background-color: #f9f9f9;
+}
+</style>
+
+</head>
+<body>
+
+<h2>Danh sách sản phẩm</h2>
+
+<ul id="product-list"></ul>
+
+<script>
+
+let products = [
+    { name: "Laptop", price: 15000000 },
+    { name: "Điện thoại", price: 8000000 },
+    { name: "Tai nghe", price: 500000 },
+    { name: "Chuột", price: 200000 }
+];
+
+let productList = document.getElementById("product-list");
+
+products.forEach(function(product){
+
+    let li = document.createElement("li");
+
+    let div = document.createElement("div");
+    div.className = "product";
+
+    let name = document.createElement("h3");
+    name.textContent = product.name;
+
+    let price = document.createElement("p");
+    price.textContent = "Giá: " + product.price + " VNĐ";
+
+    let button = document.createElement("button");
+    button.textContent = "Xem";
+
+    button.addEventListener("click", function(){
+        alert("Bạn đã chọn sản phẩm: " + product.name);
+    });
+
+    div.appendChild(name);
+    div.appendChild(price);
+    div.appendChild(button);
+
+    li.appendChild(div);
+    productList.appendChild(li);
+
+});
+
+</script>
+
+</body>
+</html>

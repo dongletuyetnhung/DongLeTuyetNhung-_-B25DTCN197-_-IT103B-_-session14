@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Quản lý sản phẩm</title>
+
+<style>
+body{
+font-family: Arial;
+}
+
+#product-list{
+list-style: none;
+padding: 0;
+}
+
+.product-item{
+border: 1px solid #ccc;
+padding: 10px;
+margin: 10px 0;
+width: 260px;
+background-color: #f9f9f9;
+}
+
+button{
+margin-top:5px;
+margin-right:5px;
+}
+</style>
+
+</head>
+<body>
+
+<h2>Danh sách sản phẩm</h2>
+
+<input type="text" id="search-input" placeholder="Tìm sản phẩm...">
+
+<br><br>
+
+<button id="sort-asc">Sắp xếp theo giá tăng dần</button>
+<button id="sort-desc">Sắp xếp theo giá giảm dần</button>
+
+<br><br>
+
+<form id="product-form">
+<input type="text" id="name" placeholder="Tên sản phẩm" required>
+<input type="number" id="price" placeholder="Giá sản phẩm" required>
+<button type="submit">Thêm sản phẩm</button>
+</form>
+
+<ul id="product-list"></ul>
+
+<script>
+
+let products = [
+{name:"Laptop",price:15000000},
+{name:"Điện thoại",price:8000000},
+{name:"Tai nghe",price:500000}
+];
+
+let productList = document.getElementById("product-list");
+
+function formatPrice(price){
+return Number(price).toLocaleString("vi-VN") + " VND";
+}
+
+function createProductItem(product){
+
+let li = document.createElement("li");
+li.className = "product-item";
+
+let name = document.createElement("h3");
+name.textContent = product.name;
+
+let price = document.createElement("p");
+price.textContent = "Giá: " + formatPrice(product.price);
+
+let editBtn = document.createElement("button");
+editBtn.textContent = "Sửa giá";
+
+editBtn.addEventListener("click",function(){
+
+let newPrice = prompt("Nhập giá mới (VND):");
+
+if(newPrice !== null && newPrice !== "" && !isNaN(newPrice)){
+product.price = Number(newPrice);
+price.textContent = "Giá: " + formatPrice(product.price);
+}
+
+});
+
+let deleteBtn = document.createElement("button");
+deleteBtn.textContent = "Xóa";
+
+deleteBtn.addEventListener("click",function(){
+
+let check = confirm("Bạn có chắc muốn xóa sản phẩm này?");
+
+if(check){
+li.remove();
+}
+
+});
+
+li.appendChild(name);
+li.appendChild(price);
+li.appendChild(editBtn);
+li.appendChild(deleteBtn);
+
+productList.appendChild(li);
+
+}
+
+function renderProducts(){
+
+productList.innerHTML = "";
+
+products.forEach(function(product){
+createProductItem(product);
+});
+
+}
+
+renderProducts();
+
+let form = document.getElementById("product-form");
+
+form.addEventListener("submit",function(e){
+
+e.preventDefault();
+
+let nameInput = document.getElementById("name").value;
+let priceInput = document.getElementById("price").value;
+
+let newProduct = {
+name:nameInput,
+price:Number(priceInput)
+};
+
+products.push(newProduct);
+
+renderProducts();
+
+document.getElementById("name").value = "";
+document.getElementById("price").value = "";
+
+});
+
+let searchInput = document.getElementById("search-input");
+
+searchInput.addEventListener("input",function(){
+
+let keyword = searchInput.value.toLowerCase();
+
+let items = document.querySelectorAll(".product-item");
+
+items.forEach(function(item){
+
+let name = item.querySelector("h3").textContent.toLowerCase();
+
+if(name.includes(keyword)){
+item.style.display = "";
+}else{
+item.style.display = "none";
+}
+
+});
+
+});
+
+let sortAsc = document.getElementById("sort-asc");
+
+sortAsc.addEventListener("click",function(){
+
+products.sort(function(a,b){
+return a.price - b.price;
+});
+
+renderProducts();
+
+});
+
+let sortDesc = document.getElementById("sort-desc");
+
+sortDesc.addEventListener("click",function(){
+
+products.sort(function(a,b){
+return b.price - a.price;
+});
+
+renderProducts();
+
+});
+
+</script>
+
+</body>
+</html>
